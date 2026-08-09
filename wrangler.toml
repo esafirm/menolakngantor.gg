@@ -1,0 +1,6 @@
+name = "menolak-ngantor"
+account_id = "471aff3caff3818428df15f3ef74168a"
+compatibility_date = "2026-08-09"
+
+[assets]
+directory = "./dist"
