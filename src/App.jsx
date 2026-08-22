@@ -1,5 +1,40 @@
 import React from 'react';
-import { MapPin, Calendar, Clock, Github, Linkedin, ExternalLink, Coffee, Code, Users } from 'lucide-react';
+import { MapPin, Calendar, Clock, Github, Linkedin, ExternalLink, Coffee, Code, Users, Youtube, Play } from 'lucide-react';
+
+const YOUTUBE_CHANNEL_URL = 'https://youtube.com/@menolakngantor?si=Cz0JcRuhknGcTRv8';
+
+const YOUTUBE_HIGHLIGHTS = [
+  {
+    id: 'oLnKqSZL40E',
+    title: 'Gender Bender Influencer',
+    views: '2.4K views',
+  },
+  {
+    id: 'dmdxw5tnAT4',
+    title: 'Hiburan dulu folks, biar tidak tegang di hari Selasa',
+    views: '1.3K views',
+  },
+  {
+    id: '-W3ofOdrTlM',
+    title: 'Salah satu poin dari buku Psychology of Money',
+    views: '563 views',
+  },
+  {
+    id: 'o8pQdDexFL8',
+    title: 'Dibayarin Kantor vs Bayar Sendiri: Realita Developer Indonesia Pakai AI Tools',
+    views: '268 views',
+  },
+  {
+    id: 'FVTYDV2HZGI',
+    title: 'Target Pensiun Gue Nih #developerterpercaya',
+    views: '825 views',
+  },
+  {
+    id: 'ePH-43G23SE',
+    title: 'Apakah AI Akan Menggantikan Software Engineer?',
+    views: '157 views',
+  },
+];
 
 function App() {
   return (
@@ -22,6 +57,15 @@ function App() {
         <p className="mt-8 max-w-2xl text-gray-600 leading-relaxed">
           Welcome to Menolak Ngantor (Refusing to go to the office)! A community of remote workers, tech enthusiasts, and individuals on their journey to Financial Independence, Retire Early (FIRE). We share lessons, talk about Android development, and embrace the remote work lifestyle.
         </p>
+        <a
+          href={YOUTUBE_CHANNEL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-6 inline-flex items-center space-x-2 bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-full font-medium text-sm sm:text-base transition-colors"
+        >
+          <Youtube size={20} />
+          <span>Subscribe on YouTube</span>
+        </a>
       </header>
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 space-y-20">
@@ -74,6 +118,60 @@ function App() {
           </div>
         </section>
 
+        {/* YouTube Highlights Section */}
+        <section className="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100">
+          <div className="bg-red-50 px-8 py-6 border-b border-red-100 flex items-center space-x-3">
+            <Youtube className="text-red-600 w-8 h-8" />
+            <h2 className="text-2xl font-bold text-gray-900">YouTube Highlights</h2>
+          </div>
+          <div className="p-8">
+            <p className="text-gray-600 mb-8 leading-relaxed">
+              Catch up on our latest videos and shorts covering FIRE, Android development, and life outside the office. Watch more on our channel!
+            </p>
+
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {YOUTUBE_HIGHLIGHTS.map((video) => (
+                <a
+                  key={video.id}
+                  href={`https://www.youtube.com/watch?v=${video.id}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block bg-gray-50 rounded-xl overflow-hidden border border-gray-100 hover:shadow-md transition-shadow"
+                >
+                  <div className="relative aspect-video bg-gray-200">
+                    <img
+                      src={`https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`}
+                      alt={video.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/30 transition-colors">
+                      <div className="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center shadow-lg">
+                        <Play className="text-white w-5 h-5 ml-0.5" fill="currentColor" />
+                      </div>
+                    </div>
+                  </div>
+                  <div className="p-4">
+                    <h3 className="font-semibold text-gray-900 text-sm leading-snug line-clamp-2">
+                      {video.title}
+                    </h3>
+                    <p className="mt-2 text-xs text-gray-500">{video.views}</p>
+                  </div>
+                </a>
+              ))}
+            </div>
+
+            <a
+              href={YOUTUBE_CHANNEL_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center text-sm font-medium text-red-600 hover:text-red-700"
+            >
+              Watch more on YouTube <ExternalLink className="ml-1 w-4 h-4" />
+            </a>
+          </div>
+        </section>
+
         {/* Organizer Section */}
         <section className="bg-white rounded-2xl shadow-md overflow-hidden border border-gray-100">
           <div className="bg-gray-900 px-8 py-6 border-b border-gray-800 flex items-center space-x-3">
@@ -106,6 +204,10 @@ function App() {
                   </svg>
                   <span className="text-sm font-medium">Instagram</span>
                 </a>
+                <a href={YOUTUBE_CHANNEL_URL} target="_blank" rel="noopener noreferrer" className="flex items-center space-x-2 text-gray-500 hover:text-red-600 transition-colors">
+                  <Youtube className="w-5 h-5" />
+                  <span className="text-sm font-medium">YouTube</span>
+                </a>
               </div>
             </div>
           </div>
@@ -114,7 +216,16 @@ function App() {
       </main>
 
       <footer className="bg-gray-900 text-gray-400 py-8 text-center mt-auto">
-        <p>© {new Date().getFullYear()} Menolak Ngantor. All rights reserved.</p>
+        <a
+          href={YOUTUBE_CHANNEL_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center space-x-2 text-gray-400 hover:text-red-500 transition-colors"
+        >
+          <Youtube className="w-5 h-5" />
+          <span className="text-sm font-medium">Subscribe on YouTube</span>
+        </a>
+        <p className="mt-4">© {new Date().getFullYear()} Menolak Ngantor. All rights reserved.</p>
         <p className="mt-2 text-sm">build • learn • live</p>
       </footer>
     </div>
